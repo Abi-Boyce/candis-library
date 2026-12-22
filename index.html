@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Candi’s Enchanted Library</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0d0805" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Candi’s Library" />
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="apple-touch-icon" href="a/icon-180.png" />
+    <link rel="icon" href="a/icon-192.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas
+      id="hall"
+      role="img"
+      aria-label="A candlelit two-storey library under a galaxy ceiling. Use Places to move around it."
+    ></canvas>
+    <div id="posts"></div>
+    <div id="hud" hidden>
+      <div id="who"><b data-name></b><span id="count"></span></div>
+      <div id="dock">
+        <button class="main" id="add">Shelve a book</button><button id="places">Places</button
+        ><button id="cat">Catalogue</button>
+      </div>
+    </div>
+    <p id="hint" hidden></p>
+    <p id="wait" hidden>One moment</p>
+    <div id="sky" hidden>
+      <p id="skyt"></p>
+      <button id="skyx">Step away from the telescope</button>
+    </div>
+
+    <section id="door">
+      <div>
+        <h1 data-name></h1>
+        <p>Every book you finish earns a place on these shelves.</p>
+        <button class="main" id="enter" disabled>Lighting the candles</button
+        ><button class="plain" id="inst" hidden>Put it on your phone</button>
+      </div>
+    </section>
+
+    <section id="shelf" hidden aria-labelledby="sg">
+      <div class="stage" id="sstage"><div id="covers"></div></div>
+      <header class="bar">
+        <button id="sback">Back</button>
+        <div>
+          <h2 id="sg"></h2>
+          <p id="sn"></p>
+        </div>
+      </header>
+      <footer class="foot">
+        <button id="sprev" aria-label="Newer books">Newer</button
+        ><button class="main" id="sadd">Shelve a book here</button
+        ><button id="snext" aria-label="Older books">Older</button>
+      </footer>
+    </section>
+
+    <section id="table" hidden aria-label="Letters from Eden">
+      <div class="stage" id="lstage"></div>
+      <header class="bar">
+        <button id="tback">Back</button>
+        <div>
+          <h2>Letters from Eden</h2>
+          <p>Each seal breaks as your library grows.</p>
+        </div>
+      </header>
+      <footer class="foot"><button id="again">Read the welcome letter</button></footer>
+    </section>
+
+    <section id="list" hidden aria-labelledby="lh">
+      <div class="in">
+        <header class="top">
+          <h2 id="lh">Catalogue</h2>
+          <button id="lback">Close</button>
+        </header>
+        <p id="lstat"></p>
+        <div class="tools">
+          <input
+            id="q"
+            type="search"
+            placeholder="Search title, author, character"
+            aria-label="Search books"
+          /><select id="fg" aria-label="Genre"></select
+          ><select id="so" aria-label="Sort">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="title">By title</option>
+            <option value="stars">By rating</option>
+            <option value="roll">By magic</option>
+          </select>
+        </div>
+        <ul id="rows"></ul>
+        <p id="none" hidden></p>
+        <div class="acts">
+          <button id="many">Add several at once</button><button id="save">Back up my library</button
+          ><label class="btn"
+            >Restore a backup<input id="file" type="file" accept=".json,application/json" hidden
+          /></label>
+        </div>
+        <p class="small">
+          Your books are kept on this device only. Save a backup now and then, and before you change phones.
+        </p>
+        <details>
+          <summary>Credits</summary>
+          <p class="small" id="cred"></p>
+        </details>
+      </div>
+    </section>
+
+    <dialog id="dform" aria-labelledby="ft">
+      <h2 id="ft"></h2>
+      <form id="f">
+        <div class="cv">
+          <div id="cvp"></div>
+          <div>
+            <label class="btn" id="cvl"
+              >Add the cover<input id="cvf" type="file" accept="image/*" hidden /></label
+            ><button type="button" class="plain" id="cvx" hidden>Remove cover</button>
+            <p class="small">A screenshot or photo works. With no cover, it gets a cloth binding.</p>
+          </div>
+        </div>
+        <label>Title<input id="ti" required maxlength="160" autocomplete="off" /></label
+        ><label>Author<input id="au" maxlength="120" autocomplete="off" /></label>
+        <div class="two">
+          <label>Genre<select id="ge"></select></label><label>Finished on<input id="da" type="date" /></label>
+        </div>
+        <div class="stars" id="stars" role="group" aria-label="Rating"></div>
+        <label>Favorite character<input id="ch" maxlength="120" autocomplete="off" /></label
+        ><label>What you want to remember<textarea id="no" rows="3" maxlength="1500"></textarea></label>
+        <div class="acts">
+          <button class="main" id="fs"></button><button type="button" data-x>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dcrop" aria-labelledby="ct">
+      <h2 id="ct">Fit the cover</h2>
+      <div id="crop">
+        <img id="cim" alt="Your picture" /><i id="cbox"><b></b></i>
+      </div>
+      <p class="small">Drag the frame to move it. Drag its corner to resize it.</p>
+      <div class="acts">
+        <button class="main" id="cok">Use this cover</button><button data-x>Cancel</button>
+      </div>
+    </dialog>
+    <dialog id="dbk" aria-labelledby="bt">
+      <div class="bk">
+        <div id="bcv"></div>
+        <div>
+          <h2 id="bt"></h2>
+          <dl id="bd"></dl>
+        </div>
+      </div>
+      <p id="bn"></p>
+      <div class="charm" id="bc"></div>
+      <div class="acts">
+        <button id="be">Edit</button><button id="bx">Remove</button><button data-x>Close</button>
+      </div>
+    </dialog>
+    <dialog id="droll" aria-labelledby="rt">
+      <div id="die"><img id="dimg" alt="" /><span id="dn"></span></div>
+      <h2 id="rt" aria-live="polite"></h2>
+      <p id="rc"></p>
+      <p id="ru"></p>
+      <div class="acts mid"><button class="main" id="rok">Place it on the shelf</button></div>
+    </dialog>
+    <dialog id="dlet" class="paper" aria-labelledby="lt">
+      <h2 id="lt"></h2>
+      <p id="ltx"></p>
+      <p id="lsg"></p>
+      <div class="acts mid"><button id="lok" data-x></button></div>
+    </dialog>
+    <dialog id="dpl" aria-labelledby="pt">
+      <h2 id="pt">Where to?</h2>
+      <div id="pls"></div>
+      <div class="acts">
+        <button class="plain" id="peek">Preview a full library</button><button data-x>Stay here</button>
+      </div>
+    </dialog>
+    <dialog id="dmany" aria-labelledby="mt">
+      <h2 id="mt">Add several at once</h2>
+      <form id="mf">
+        <label>One book per line, like “Title by Author”<textarea id="ml" rows="8" required></textarea></label
+        ><label>Genre for all of them<select id="mg"></select></label>
+        <div class="acts">
+          <button class="main">Shelve them all</button><button type="button" data-x>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dinst" aria-labelledby="it">
+      <h2 id="it">Put it on your phone</h2>
+      <ol id="isteps"></ol>
+      <p class="small">Open it from your home screen from then on. Books added there stay there.</p>
+      <div class="acts">
+        <button class="main" id="igo" hidden>Install</button><button data-x>Close</button>
+      </div>
+    </dialog>
+    <div id="pv" hidden><span>Preview with invented books</span><button id="pvx">End preview</button></div>
+    <div id="toast" role="status" hidden>
+      <span id="tt"></span><button class="plain" id="tu" hidden>Undo</button>
+    </div>
+
+    <script src="words.js"></script>
+    <script src="app.js"></script>
+    <script src="three.min.js"></script>
+    <script src="hall.js"></script>
+  </body>
+</html>
